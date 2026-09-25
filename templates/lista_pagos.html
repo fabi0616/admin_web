@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Pagos</title>
+</head>
+<body>
+
+<h1>Lista de Pagos</h1>
+
+<a href="{% url 'agregar_pago' %}">Agregar pago</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Apartamento</th>
+        <th>Residente</th>
+        <th>Fecha de pago</th>
+        <th>Valor</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+    </tr>
+
+    {% for pago in pagos %}
+    <tr>
+        <td>{{ pago.id }}</td>
+        <td>{{ pago.apartamento }}</td>
+        <td>{{ pago.residente }}</td>
+        <td>{{ pago.fecha_pago }}</td>
+        <td>{{ pago.valor }}</td>
+        <td>{{ pago.estado }}</td>
+        <td>
+            <a href="{% url 'editar_pago' pago.id %}">Editar</a>
+            <a href="{% url 'eliminar_pago' pago.id %}">Eliminar</a>
+        </td>
+    </tr>
+
+    {% empty %}
+    <tr>
+        <td colspan="7">No hay pagos registrados.</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>

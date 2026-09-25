@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Eliminar PQRS</title>
+</head>
+
+<body>
+
+    <h1>Eliminar PQRS</h1>
+
+    <p>
+        ¿Desea eliminar la PQRS de
+        <strong>{{ pqrs.residente }}</strong>?
+    </p>
+
+    <p>
+        Tipo: {{ pqrs.tipo }}
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <button type="submit">
+            Sí, eliminar
+        </button>
+    </form>
+
+    <a href="{% url 'lista_pqrs' %}">
+        Cancelar
+    </a>
+
+</body>
+
+</html>

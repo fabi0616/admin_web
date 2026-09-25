@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de PQRS</title>
+</head>
+
+<body>
+
+    <h1>Lista de PQRS</h1>
+
+    <a href="{% url 'agregar_pqrs' %}">Agregar PQRS</a>
+
+    <table border="1">
+
+        <tr>
+            <th>ID</th>
+            <th>Residente</th>
+            <th>Tipo</th>
+            <th>Descripción</th>
+            <th>Fecha</th>
+            <th>Acciones</th>
+        </tr>
+
+        {% for item in pqrs %}
+
+        <tr>
+            <td>{{ item.id }}</td>
+            <td>{{ item.residente }}</td>
+            <td>{{ item.tipo }}</td>
+            <td>{{ item.descripcion }}</td>
+            <td>{{ item.fecha }}</td>
+
+            <td>
+                <a href="{% url 'editar_pqrs' item.id %}">Editar</a>
+                <a href="{% url 'eliminar_pqrs' item.id %}">Eliminar</a>
+            </td>
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="6">No hay PQRS registradas.</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+
+</html>

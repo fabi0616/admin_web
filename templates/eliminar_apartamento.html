@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Eliminar Apartamento</title>
+</head>
+<body>
+
+<h1>Eliminar Apartamento</h1>
+
+<p>
+    Desea eliminar el apartamento:
+    <strong>{{ apartamento.torre }} - {{ apartamento.numero }}</strong>?
+</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">Si, eliminar</button>
+</form>
+
+<a href="{% url 'lista_apartamentos' %}">Cancelar</a>
+
+</body>
+</html>

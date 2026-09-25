@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Eliminar Pago</title>
+</head>
+<body>
+
+<h1>Eliminar Pago</h1>
+
+<p>Desea eliminar este pago?</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">Si, eliminar</button>
+</form>
+
+<a href="{% url 'lista_pagos' %}">Cancelar</a>
+
+</body>
+</html>

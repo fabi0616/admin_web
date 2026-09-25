@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Eliminar Comunicado</title>
+</head>
+<body>
+
+<h1>Eliminar Comunicado</h1>
+
+<p>¿Desea eliminar este comunicado?</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">Sí, eliminar</button>
+</form>
+
+<a href="{% url 'lista_comunicados' %}">Cancelar</a>
+
+</body>
+</html>

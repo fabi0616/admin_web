@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Apartamentos</title>
+</head>
+<body>
+
+<h1>Lista de Apartamentos</h1>
+
+<a href="{% url 'agregar_apartamento' %}">Agregar apartamento</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Torre</th>
+        <th>Piso</th>
+        <th>Numero</th>
+        <th>Valor administracion</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+    </tr>
+
+    {% for apartamento in apartamentos %}
+    <tr>
+        <td>{{ apartamento.id }}</td>
+        <td>{{ apartamento.torre }}</td>
+        <td>{{ apartamento.piso }}</td>
+        <td>{{ apartamento.numero }}</td>
+        <td>{{ apartamento.valor_administracion }}</td>
+        <td>{{ apartamento.estado }}</td>
+        <td>
+            <a href="{% url 'editar_apartamento' apartamento.id %}">Editar</a>
+            <a href="{% url 'eliminar_apartamento' apartamento.id %}">Eliminar</a>
+        </td>
+    </tr>
+
+    {% empty %}
+    <tr>
+        <td colspan="7">No hay apartamentos registrados.</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>

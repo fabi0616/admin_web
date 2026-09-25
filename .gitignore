@@ -3,3 +3,9 @@ __pycache__/
 *.pyc
 *.sqlite3
 .vscode/
+
+# Archivos ZIP
+*.zip
+
+# Node.js
+node_modules/
